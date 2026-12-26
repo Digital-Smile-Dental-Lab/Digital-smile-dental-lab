@@ -1,0 +1,536 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DSL | Digital Smile Dental Lab - ديجيتال سمايل لتركيبات الأسنان</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #0A0A0A;
+            --bg-card: #141414;
+            --bg-card-hover: #1C1C1C;
+            --gold: #F5A623;
+            --gold-hover: #FFB940;
+            --text-light: #F8FAFC;
+            --text-muted: #A1A1AA;
+            --border: #27272A;
+            --green: #25D366;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; scroll-behavior: smooth; }
+        body { background-color: var(--bg-dark); color: var(--text-light); line-height: 1.7; overflow-x: hidden; }
+
+        /* الهيدر */
+        header {
+            background: rgba(10, 10, 10, 0.92);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border);
+            position: sticky; top: 0; z-index: 1000;
+            padding: 12px 5%;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+        .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+        .brand img { height: 48px; width: auto; border-radius: 6px; }
+        .brand-text { font-size: 1.25rem; font-weight: 900; color: var(--gold); line-height: 1.2; }
+        .brand-text small { display: block; font-size: 0.7rem; color: var(--text-muted); font-weight: 600; letter-spacing: 1px; }
+        
+        nav { display: none; gap: 22px; }
+        nav a { color: var(--text-light); text-decoration: none; font-weight: 700; font-size: 0.95rem; transition: 0.3s; }
+        nav a:hover { color: var(--gold); }
+        @media (min-width: 992px) { nav { display: flex; } }
+
+        .nav-actions { display: flex; align-items: center; gap: 12px; }
+        .phone-link { color: var(--text-light); text-decoration: none; font-weight: 700; font-size: 0.95rem; display: none; }
+        @media (min-width: 600px) { .phone-link { display: inline-block; } }
+        .nav-btn {
+            background: var(--gold); color: #000; padding: 10px 20px; border-radius: 8px;
+            text-decoration: none; font-weight: 800; transition: 0.3s; font-size: 0.9rem;
+        }
+        .nav-btn:hover { background: var(--gold-hover); transform: translateY(-2px); }
+
+        /* الواجهة الرئيسية */
+        .hero {
+            background: radial-gradient(circle at top center, rgba(245, 166, 35, 0.14) 0%, var(--bg-dark) 65%);
+            padding: 90px 5% 80px; text-align: center; border-bottom: 1px solid var(--border);
+        }
+        .hero-tag {
+            display: inline-block; border: 1px solid var(--gold); color: var(--gold);
+            padding: 6px 20px; border-radius: 30px; font-size: 0.9rem; font-weight: 700; margin-bottom: 22px;
+            background: rgba(245, 166, 35, 0.06);
+        }
+        .hero h1 { font-size: 2.8rem; margin-bottom: 18px; font-weight: 900; line-height: 1.3; }
+        .hero h1 span { color: var(--gold); }
+        .hero p { font-size: 1.15rem; max-width: 760px; margin: 0 auto 32px; color: var(--text-muted); }
+        .hero-btns { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; margin-bottom: 45px; }
+        .btn-primary {
+            background: var(--gold); color: #000; padding: 14px 34px; border-radius: 8px;
+            text-decoration: none; font-weight: 800; font-size: 1.05rem; transition: 0.3s;
+        }
+        .btn-primary:hover { background: var(--gold-hover); transform: translateY(-2px); }
+        .btn-outline {
+            border: 2px solid var(--gold); color: var(--gold); padding: 12px 32px; border-radius: 8px;
+            text-decoration: none; font-weight: 800; font-size: 1.05rem; transition: 0.3s;
+        }
+        .btn-outline:hover { background: rgba(245, 166, 35, 0.1); }
+
+        /* شريط الإحصائيات */
+        .stats-bar {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 20px;
+            max-width: 1000px; margin: auto; padding-top: 25px; border-top: 1px solid var(--border);
+        }
+        .stat-item h3 { color: var(--gold); font-size: 1.9rem; font-weight: 900; }
+        .stat-item p { color: var(--text-muted); font-size: 0.9rem; margin: 0; }
+
+        /* تنسيق الأقسام العام */
+        section { padding: 75px 5%; max-width: 1250px; margin: auto; }
+        .section-title { text-align: center; margin-bottom: 45px; }
+        .section-title h2 { font-size: 2.1rem; color: var(--gold); font-weight: 900; margin-bottom: 8px; }
+        .section-title p { color: var(--text-muted); font-size: 1.05rem; }
+
+        /* قسم المميزات */
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 22px; }
+        .feature-card {
+            background: var(--bg-card); padding: 28px; border-radius: 14px; border: 1px solid var(--border);
+            transition: 0.3s;
+        }
+        .feature-card:hover { border-color: var(--gold); transform: translateY(-4px); }
+        .feature-icon { font-size: 2.2rem; margin-bottom: 12px; display: block; }
+        .feature-card h3 { color: var(--text-light); font-size: 1.2rem; margin-bottom: 8px; }
+        .feature-card p { color: var(--text-muted); font-size: 0.92rem; }
+
+        /* خطوات العمل (Workflow) */
+        .workflow-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 20px; counter-reset: step; }
+        .step-card {
+            background: var(--bg-card); padding: 28px 22px; border-radius: 14px; border: 1px solid var(--border);
+            position: relative; text-align: center;
+        }
+        .step-num {
+            width: 45px; height: 45px; background: var(--gold); color: #000; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-weight: 900; font-size: 1.2rem;
+            margin: 0 auto 15px;
+        }
+        .step-card h3 { color: var(--text-light); margin-bottom: 8px; font-size: 1.15rem; }
+        .step-card p { color: var(--text-muted); font-size: 0.9rem; }
+
+        /* البحث وتبويبات الأسعار */
+        .search-box { max-width: 500px; margin: 0 auto 25px; }
+        .search-box input {
+            width: 100%; padding: 14px 20px; border-radius: 10px; background: var(--bg-card);
+            border: 1.5px solid var(--border); color: var(--text-light); font-size: 1rem;
+        }
+        .search-box input:focus { outline: none; border-color: var(--gold); }
+
+        .tabs { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-bottom: 35px; }
+        .tab-btn {
+            background: var(--bg-card); border: 1px solid var(--border); color: var(--text-light);
+            padding: 10px 22px; border-radius: 8px; cursor: pointer; font-weight: 700; transition: 0.3s;
+        }
+        .tab-btn.active, .tab-btn:hover { background: var(--gold); color: #000; border-color: var(--gold); }
+
+        .price-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 22px; }
+        .price-card {
+            background: var(--bg-card); padding: 25px; border-radius: 14px;
+            border: 1px solid var(--border); border-top: 3px solid var(--gold);
+            display: flex; flex-direction: column; justify-content: space-between; transition: 0.3s;
+        }
+        .price-card:hover { background: var(--bg-card-hover); transform: translateY(-4px); border-color: var(--gold); }
+        .price-card .cat-badge {
+            font-size: 0.75rem; color: var(--gold); border: 1px solid rgba(245, 166, 35, 0.3);
+            padding: 2px 10px; border-radius: 20px; width: fit-content; margin-bottom: 10px;
+        }
+        .price-card h3 { color: var(--text-light); font-size: 1.25rem; margin-bottom: 8px; }
+        .price-card .desc { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 18px; }
+        .price-card .price { font-size: 1.75rem; font-weight: 900; color: var(--gold); margin-bottom: 10px; }
+        .price-card .price span { font-size: 0.9rem; font-weight: 600; color: var(--text-muted); }
+        .card-footer { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .price-card .time {
+            font-size: 0.82rem; background: rgba(245, 166, 35, 0.12); color: var(--gold);
+            padding: 5px 10px; border-radius: 6px; font-weight: 600;
+        }
+        .select-btn {
+            background: transparent; border: 1px solid var(--gold); color: var(--gold);
+            padding: 5px 14px; border-radius: 6px; cursor: pointer; font-weight: 700; font-size: 0.85rem; transition: 0.3s;
+        }
+        .select-btn:hover { background: var(--gold); color: #000; }
+
+        /* الحاسبة + فورم الطلب المتكامل */
+        .calc-box {
+            background: var(--bg-card); padding: 40px; border-radius: 18px;
+            border: 1px solid var(--border); max-width: 820px; margin: auto;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+        .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+        .form-group { margin-bottom: 18px; }
+        .form-group label { display: block; font-weight: 700; margin-bottom: 6px; color: var(--text-light); font-size: 0.95rem; }
+        .form-group select, .form-group input, .form-group textarea {
+            width: 100%; padding: 13px; background: var(--bg-dark); color: var(--text-light);
+            border: 1.5px solid var(--border); border-radius: 8px; font-size: 1rem;
+        }
+        .form-group select:focus, .form-group input:focus, .form-group textarea:focus { outline: none; border-color: var(--gold); }
+        .total-display {
+            background: rgba(245, 166, 35, 0.08); border: 1.5px dashed var(--gold); padding: 22px;
+            border-radius: 12px; text-align: center; margin: 22px 0;
+        }
+        .total-display .amount { font-size: 2.3rem; font-weight: 900; color: var(--gold); }
+        .whatsapp-btn {
+            width: 100%; background: var(--green); color: #000; border: none;
+            padding: 16px; border-radius: 10px; font-size: 1.15rem; font-weight: 900;
+            cursor: pointer; transition: 0.3s;
+        }
+        .whatsapp-btn:hover { background: #20BD5A; transform: translateY(-2px); }
+
+        /* الأسئلة الشائعة */
+        .faq-container { max-width: 820px; margin: auto; }
+        .faq-item {
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px;
+            margin-bottom: 12px; overflow: hidden;
+        }
+        .faq-question {
+            padding: 18px 22px; font-weight: 700; font-size: 1.05rem; cursor: pointer;
+            display: flex; justify-content: space-between; align-items: center; color: var(--text-light);
+        }
+        .faq-question span { color: var(--gold); font-size: 1.3rem; }
+        .faq-answer { padding: 0 22px 18px; color: var(--text-muted); display: none; font-size: 0.95rem; }
+        .faq-item.open .faq-answer { display: block; }
+
+        /* زر واتساب عائم */
+        .float-wa {
+            position: fixed; bottom: 25px; left: 25px; background: var(--green); color: #000;
+            width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-size: 1.8rem; text-decoration: none;
+            box-shadow: 0 8px 25px rgba(37, 211, 102, 0.35); z-index: 999; transition: 0.3s;
+        }
+        .float-wa:hover { transform: scale(1.1); }
+
+        footer {
+            background: #050505; border-top: 1px solid var(--border);
+            color: var(--text-muted); text-align: center; padding: 45px 5%; margin-top: 40px;
+        }
+        footer .footer-phone { color: var(--gold); font-size: 1.4rem; font-weight: 900; text-decoration: none; display: inline-block; margin: 10px 0; }
+        @media (max-width: 600px) { .hero h1 { font-size: 2rem; } .calc-box { padding: 25px 18px; } }
+    </style>
+</head>
+<body>
+
+    <header>
+        <a href="#" class="brand">
+            <img src="logo.png" alt="DSL Logo" onerror="this.style.display='none'">
+            <div class="brand-text">DSL | Digital Smile <small>DENTAL LAB</small></div>
+        </a>
+        <nav>
+            <a href="#features">لماذا DSL؟</a>
+            <a href="#workflow">نظام العمل</a>
+            <a href="#prices">الأسعار</a>
+            <a href="#order">اطلب مندوب</a>
+            <a href="#faq">أسئلة شائعة</a>
+        </nav>
+        <div class="nav-actions">
+            <a href="tel:01553091601" class="phone-link">📞 01553091601</a>
+            <a href="#order" class="nav-btn">اطلب أوردر الآن</a>
+        </div>
+    </header>
+
+    <div class="hero">
+        <div class="hero-tag">Digital Smile Dental Lab — شريكك الرقمي الأول</div>
+        <h1>دقة التصميم الرقمي عبر <span>Exocad</span><br>وسرعة التسليم لباب عيادتك</h1>
+        <p>معمل أسنان متكامل يعمل بنظام الـ <strong>Digital Workflow</strong> الكامل وشبكة <strong>مناديب سريعة</strong>. نستلم حالاتك من العيادة أو عبر ملفات الـ STL أونلاين، لنضمن لك أعلى دقة وجودة في كافة التركيبات الثابتة والمتحركة والزراعة.</p>
+        <div class="hero-btns">
+            <a href="#prices" class="btn-primary">تصفح قائمة الأسعار الكاملة</a>
+            <a href="#order" class="btn-outline">احسب التكلفة واطلب مندوب</a>
+        </div>
+        <div class="stats-bar">
+            <div class="stat-item"><h3>+100%</h3><p>تصميم رقمي دقيق (Exocad)</p></div>
+            <div class="stat-item"><h3>24/7</h3><p>استقبال ملفات STL & IOS</p></div>
+            <div class="stat-item"><h3>سريع</h3><p>مندوب استلام وتسليم للعيادة</p></div>
+            <div class="stat-item"><h3>ضمان</h3><p>على خامات الزيركون والإيماكس</p></div>
+        </div>
+    </div>
+
+    <section id="features">
+        <div class="section-title">
+            <h2>لماذا يختار الأطباء معمل DSL؟</h2>
+            <p>نركز على الجودة، الدقة، وراحة الطبيب داخل العيادة</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-card">
+                <span class="feature-icon">💻</span>
+                <h3>تصميم Exocad احترافي</h3>
+                <p>نستخدم أحدث إصدارات الـ Exocad لتصميم حواف (Margins) مثالية وتطابق تشريحي طبيعي يوفر وقتك في التعديل داخل فم المريض.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🛵</span>
+                <h3>مناديب استلام وتسليم</h3>
+                <p>لا حاجة للانتظار؛ مندوبنا يصل لعيادتك لاستلام المقاسات وتسليم الحالات الجاهزة في الموعد المحدد بدقة.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">💎</span>
+                <h3>خامات عالمية معتمدة</h3>
+                <p>نعمل بأجود بلوكات الزيركونيا الألمانية، الإيماكس الأصلي، والـ PMMA لضمان متانة وجمالية تدوم طويلاً.</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">📲</span>
+                <h3>تواصل مباشر مع الفني</h3>
+                <p>مناقشة تفاصيل الحالات الصعبة والألوان (Shades) مباشرة مع فني التصميم قبل التنفيذ لضمان رضاك التام.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="workflow" style="background: rgba(255,255,255,0.02); border-radius: 20px;">
+        <div class="section-title">
+            <h2>كيف يعمل معملنا؟ (4 خطوات بسيطة)</h2>
+            <p>من عيادتك إلى معملنا ثم إليك مرة أخرى بمنتهى السهولة</p>
+        </div>
+        <div class="workflow-grid">
+            <div class="step-card">
+                <div class="step-num">1</div>
+                <h3>اطلب مندوب أو أرسل STL</h3>
+                <p>احجز مندوب لاستلام المقاس من عيادتك، أو ابعت لنا ملفات الـ IOS/STL عبر الواتساب أو الإيميل.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">2</div>
+                <h3>التصميم الرقمي (Exocad)</h3>
+                <p>يتم تصميم الحالة بدقة فائقة ويمكننا إرسال صورة الـ Preview لك للموافقة قبل التصنيع.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">3</div>
+                <h3>التصنيع والتشطيب (Finish)</h3>
+                <p>مرحلة الـ Milling والتلوين (Staining & Glazing) بأعلى معايير الجودة والجمالية.</p>
+            </div>
+            <div class="step-card">
+                <div class="step-num">4</div>
+                <h3>التسليم السريع للعيادة</h3>
+                <p>يصلك مندوبنا بالتركيبة جاهزة ومعقمة ومغلفة بأمان حتى باب عيادتك.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="prices">
+        <div class="section-title">
+            <h2>قائمة الخدمات والأسعار</h2>
+            <p>ابحث أو اختر القسم — اضغط "احسب" على أي خدمة لنقلها مباشرة للحاسبة</p>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="🔍 ابحث عن خدمة (مثال: زيركون، إيماكس، نايت جارد...)" onkeyup="renderPrices()">
+        </div>
+
+        <div class="tabs">
+            <button class="tab-btn active" onclick="filterCategory('all', this)">الكل</button>
+            <button class="tab-btn" onclick="filterCategory('fixed', this)">التركيبات الثابتة</button>
+            <button class="tab-btn" onclick="filterCategory('exocad', this)">Exocad & Digital</button>
+            <button class="tab-btn" onclick="filterCategory('implants', this)">الزراعة (Implants)</button>
+            <button class="tab-btn" onclick="filterCategory('removable', this)">المتحرك</button>
+        </div>
+
+        <div id="pricesContainer" class="price-grid"></div>
+    </section>
+
+    <section id="order">
+        <div class="section-title">
+            <h2>احسب التكلفة واطلب مندوب</h2>
+            <p>أدخل بيانات الحالة وستصلك رسالة جاهزة عبر واتساب لتأكيد الطلب فوراً</p>
+        </div>
+
+        <div class="calc-box">
+            <div class="form-row">
+                <div class="form-group">
+                    <label>اسم الدكتور / العيادة</label>
+                    <input type="text" id="docName" placeholder="مثال: د. أحمد محمد - عيادة ...">
+                </div>
+                <div class="form-group">
+                    <label>طريقة استلام الحالة</label>
+                    <select id="deliveryMethod">
+                        <option value="طلب مندوب لاستلام المقاس من العيادة">طلب مندوب لاستلام المقاس من العيادة</option>
+                        <option value="سأرسل ملفات STL / IOS أونلاين">سأرسل ملفات STL / IOS أونلاين</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>نوع الخدمة</label>
+                    <select id="serviceSelect" onchange="calculateTotal()"></select>
+                </div>
+                <div class="form-group">
+                    <label>عدد الوحدات (Units)</label>
+                    <input type="number" id="units" value="1" min="1" oninput="calculateTotal()">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>درجة اللون المطلوبة (Shade - اختياري)</label>
+                    <input type="text" id="shade" placeholder="مثال: A2 / BL2 / حسب الصورة">
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات إضافية (اختياري)</label>
+                    <input type="text" id="notes" placeholder="مثال: العنوان أو ميعاد مناسب للمندوب">
+                </div>
+            </div>
+
+            <div class="total-display">
+                <div>التكلفة المبدئية التقريبية:</div>
+                <div class="amount"><span id="totalPrice">0</span> ج.م</div>
+            </div>
+
+            <button class="whatsapp-btn" onclick="sendWhatsApp()">📲 إرسال الطلب وطلب المندوب عبر واتساب</button>
+        </div>
+    </section>
+
+    <section id="faq">
+        <div class="section-title">
+            <h2>الأسئلة الشائعة</h2>
+            <p>إجابات سريعة لأكثر الأسئلة التي تصلنا من الأطباء</p>
+        </div>
+        <div class="faq-container">
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">ما هي صيغ الملفات الرقمية التي تستقبلونها؟ <span>+</span></div>
+                <div class="faq-answer">نستقبل كافة صيغ السكانر داخل الفم (IOS) وأهمها STL و PLY و OBJ، ويمكنك إرسالها مباشرة عبر واتساب أو الإيميل.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">كيف يتم حساب تكلفة ومواعيد المندوب؟ <span>+</span></div>
+                <div class="faq-answer">بمجرد إرسال الطلب عبر واتساب، نؤكد معك أقرب وقت لتحرك المندوب حسب منطقتك ومواعيد عمل عيادتك.</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question" onclick="toggleFaq(this)">هل يمكن طلب تصميم Exocad فقط بدون تصنيع؟ <span>+</span></div>
+                <div class="faq-answer">نعم بالتأكيد! نوفر خدمة (Design Only) حيث نقوم بالتصميم وإرسال ملف الـ STL جاهزاً للطباعة أو التفريز في نفس اليوم.</div>
+            </div>
+        </div>
+    </section>
+
+    <a href="https://wa.me/201553091601" target="_blank" class="float-wa" title="تواصل معنا عبر واتساب">💬</a>
+
+    <footer>
+        <div class="brand-text" style="font-size: 1.5rem;">DSL | Digital Smile Dental Lab</div>
+        <a href="tel:01553091601" class="footer-phone">📞 01553091601</a>
+        <p>© 2026 جميع الحقوق محفوظة — خدمة المناديب والتصميم الرقمي (Exocad)</p>
+    </footer>
+
+    <script>
+        /* ==============================================================
+           👇 منطقة تعديل الأسعار المركزية (عدل الأسعار هنا فقط!) 👇
+           أي تعديل هنا هيسمّع أوتوماتيك في الكروت + الحاسبة + الواتساب
+           ============================================================== */
+        const LAB_CONFIG = {
+            whatsappNumber: "201553091601", // رقم الواتساب بكود الدولة
+            currency: "ج.م"
+        };
+
+        const SERVICES = [
+            // --- التركيبات الثابتة (fixed) ---
+            { id: 1, category: "fixed", catName: "ثابت", name: "زيركونيا ملتي لاير (Multilayer)", price: 1200, time: "3 أيام عمل", desc: "شفافية وتدرج لوني طبيعي عالي الجماليات للأسنان الأمامية والخلفية." },
+            { id: 2, category: "fixed", catName: "ثابت", name: "زيركونيا ستاندرد (Standard)", price: 950, time: "3 أيام عمل", desc: "متانة فائقة ودقة حواف ممتازة للأسنان الخلفية والجسور." },
+            { id: 3, category: "fixed", catName: "ثابت", name: "إيماكس (E-max) / فينيرز", price: 1500, time: "4 أيام عمل", desc: "أعلى درجات الجمالية والشفافية للعدسات والتركيبات الأمامية." },
+            { id: 4, category: "fixed", catName: "ثابت", name: "بورسلين على معدن (PFM)", price: 450, time: "3 أيام عمل", desc: "اقتصادي وعملي بدرجة دقة ممتازة وثبات عالي." },
+            
+            // --- ديجيتال وإكسوكاد (exocad) ---
+            { id: 5, category: "exocad", catName: "Exocad", name: "تصميم Exocad (Design Only)", price: 100, time: "نفس اليوم", desc: "تصميم كراون أو بريدج وتسليم ملف STL جاهز للـ Milling." },
+            { id: 6, category: "exocad", catName: "Exocad", name: "ديجيتال سمايل / Wax-up", price: 150, time: "24 ساعة", desc: "تصميم ابتسامة رقمي كامل مع نموذج Mock-up للمريض." },
+            { id: 7, category: "exocad", catName: "Exocad", name: "مؤقتات PMMA", price: 200, time: "24-48 ساعة", desc: "تركيبات مؤقتة مصممة ومفروزة بدقة لحين تسليم الدائم." },
+
+            // --- الزراعة (implants) ---
+            { id: 8, category: "implants", catName: "زراعة", name: "Screw-Retained Zirconia", price: 1800, time: "4 أيام عمل", desc: "تركيبة زيركونيا مربوطة بمسمار على الزرعة بدقة عالية." },
+            { id: 9, category: "implants", catName: "زراعة", name: "Cement-Retained Zirconia", price: 1500, time: "4 أيام عمل", desc: "تركيبة زيركونيا فوق الزرعة بنظام اللصق الدقيق." },
+            { id: 10, category: "implants", catName: "زراعة", name: "دليل جراحي (Surgical Guide)", price: 1200, time: "48 ساعة", desc: "تصميم وطباعة ثلاثية الأبعاد لدقة وضع الزرعات." },
+
+            // --- المتحرك (removable) ---
+            { id: 11, category: "removable", catName: "متحرك", name: "طقم أكريليك كامل (فك واحد)", price: 1800, time: "4-5 أيام", desc: "تشطيب ممتاز ومطابقة عالية لراحة المريض." },
+            { id: 12, category: "removable", catName: "متحرك", name: "طقم فليكس مرن (Flexible)", price: 2200, time: "4-5 أيام", desc: "مرونة وخفة وزن ممتازة لراحة المريض ومظهر طبيعي." },
+            { id: 13, category: "removable", catName: "متحرك", name: "نايت جارد (Night Guard)", price: 400, time: "48 ساعة", desc: "حماية للأسنان مصمم بدقة وسمك مريح." }
+        ];
+        /* ============================================================== */
+
+        let currentCategory = "all";
+
+        function initApp() {
+            const select = document.getElementById("serviceSelect");
+            select.innerHTML = SERVICES.map(s => <option value="${s.id}">${s.name} (${s.price} ${LAB_CONFIG.currency})</option>).join("");
+            renderPrices();
+            calculateTotal();
+        }
+
+        function filterCategory(cat, btn) {
+            currentCategory = cat;
+            document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+            btn.classList.add("active");
+            renderPrices();
+        }
+
+        function renderPrices() {
+            const container = document.getElementById("pricesContainer");
+            const query = document.getElementById("searchInput").value.toLowerCase();
+            
+            const filtered = SERVICES.filter(s => {
+                const matchCat = currentCategory === "all" || s.category === currentCategory;
+                const matchSearch = s.name.toLowerCase().includes(query) || s.desc.toLowerCase().includes(query);
+                return matchCat && matchSearch;
+            });
+
+            if (filtered.length === 0) {
+                container.innerHTML = <p style="text-align:center; color:var(--text-muted); grid-column:1/-1;">لا توجد خدمات مطابقة للبحث.</p>;
+                return;
+            }
+
+            container.innerHTML = filtered.map(s => `
+                <div class="price-card">
+                    <div>
+                        <span class="cat-badge">${s.catName}</span>
+                        <h3>${s.name}</h3>
+                        <p class="desc">${s.desc}</p>
+                    </div>
+                    <div>
+                        <div class="price">${s.price} <span>${LAB_CONFIG.currency} / للوحدة</span></div>
+                        <div class="card-footer">
+                            <span class="time">⏱️ ${s.time}</span>
+                            <button class="select-btn" onclick="selectForCalc(${s.id})">احسب الطلب ←</button>
+                        </div>
+                    </div>
+                </div>
+            `).join("");
+        }
+
+        function selectForCalc(id) {
+            document.getElementById("serviceSelect").value = id;
+            calculateTotal();
+            document.getElementById("order").scrollIntoView({ behavior: "smooth" });
+        }
+
+        function calculateTotal() {
+            const id = parseInt(document.getElementById("serviceSelect").value);
+            const service = SERVICES.find(s => s.id === id);
+            const units = parseInt(document.getElementById("units").value) || 1;
+            document.getElementById("totalPrice").innerText = (service.price * units).toLocaleString();
+        }
+
+        function toggleFaq(el) {
+            el.parentElement.classList.toggle("open");
+            const span = el.querySelector("span");
+            span.innerText = el.parentElement.classList.contains("open") ? "−" : "+";
+        }
+
+        function sendWhatsApp() {
+            const doc = document.getElementById("docName").value || "دكتور";
+            const id = parseInt(document.getElementById("serviceSelect").value);
+            const service = SERVICES.find(s => s.id === id);
+            const units = document.getElementById("units").value;
+            const total = document.getElementById("totalPrice").innerText;
+            const method = document.getElementById("deliveryMethod").value;
+            const shade = document.getElementById("shade").value || "غير محدد";
+            const notes = document.getElementById("notes").value || "لا يوجد";
+
+            const message = مرحباً معمل ديجيتال سمايل (DSL)،\n +
+                            👤 *الطبيب:* ${doc}\n +
+                            🦷 *الخدمة:* ${service.name}\n +
+                            🔢 *العدد:* ${units} وحدة\n +
+                            🎨 *اللون (Shade):* ${shade}\n +
+                            💰 *التكلفة المبدئية:* ${total} ${LAB_CONFIG.currency}\n +
+                            🛵 *الاستلام:* ${method}\n +
+                            📝 *ملاحظات:* ${notes};
+
+            window.open(https://wa.me/${LAB_CONFIG.whatsappNumber}?text=${encodeURIComponent(message)}, "_blank");
+        }
+
+        initApp();
+    </script>
+</body>
+</html>
