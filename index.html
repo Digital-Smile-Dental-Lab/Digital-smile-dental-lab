@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DSL | Digital Smile Dental Lab — تسليم خلال 24 ساعة</title>
+    <title>DSL | Digital Smile Dental Lab — تسليم خلال 48 ساعة</title>
     <link href="https://googleapis.com" rel="stylesheet">
     <style>
         :root {
@@ -238,6 +238,97 @@
         .dev-credits { margin-top: 22px; padding-top: 18px; border-top: 1px solid #18181B; font-size: 0.92rem; color: var(--text-light); }
         .dev-credits span { color: var(--gold); font-weight: 800; }
         @media (max-width: 600px) { .hero h1 { font-size: 1.95rem; } .order-box { padding: 25px 18px; } }
+
+        /* تحسين عرض الموقع على الموبايل */
+        html, body { width: 100%; max-width: 100%; overflow-x: hidden; }
+        img, svg { max-width: 100%; }
+        @media (max-width: 768px) {
+            header {
+                padding: 10px 14px;
+                gap: 10px;
+                align-items: center;
+            }
+            .brand { gap: 8px; min-width: 0; }
+            .brand img { height: 34px; }
+            .brand-text { font-size: 1rem; line-height: 1.2; }
+            .brand-text small { font-size: .58rem; letter-spacing: 1px; }
+            nav {
+                order: 3;
+                width: 100%;
+                display: flex;
+                flex-wrap: nowrap;
+                gap: 18px;
+                overflow-x: auto;
+                overflow-y: hidden;
+                white-space: nowrap;
+                padding: 5px 2px 8px;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: thin;
+            }
+            nav a { flex: 0 0 auto; font-size: .82rem; }
+            .nav-actions { gap: 7px; flex: 0 0 auto; }
+            .insta-top-btn, .nav-btn { padding: 7px 10px; font-size: .75rem; }
+            .hero { padding: 48px 16px 38px; }
+            .hero-tag { display: table; max-width: 100%; margin: 0 auto 12px; padding: 6px 12px; font-size: .78rem; }
+            .hero h1 { font-size: clamp(1.65rem, 7vw, 2.15rem); line-height: 1.4; margin-bottom: 14px; }
+            .hero p { font-size: .94rem; margin-bottom: 22px; }
+            .hero-btns { flex-direction: column; gap: 10px; margin-bottom: 30px; }
+            .hero-btns a { width: 100%; text-align: center; padding: 12px 16px; }
+            .stats-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .stat-item { padding: 14px 9px; min-width: 0; }
+            .stat-item h3 { font-size: 1.25rem; }
+            .stat-item p { font-size: .75rem; }
+            section { padding: 42px 16px; width: 100%; }
+            .section-title { margin-bottom: 26px; }
+            .section-title h2 { font-size: 1.45rem; line-height: 1.45; }
+            .section-title p { font-size: .88rem; }
+            .all-prosthetics-grid, .tech-grid, .services-grid,
+            .gallery-grid, .quality-grid, .reviews-grid, .workflow-grid,
+            .before-after-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 14px;
+            }
+            .prosthetic-box, .tech-card, .service-card,
+            .review-card, .step-card, .quality-item { padding: 19px; min-width: 0; }
+            .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+            .gallery-item img { height: 145px; }
+            .gallery-info { padding: 11px; }
+            .gallery-info h4 { font-size: .9rem; }
+            .gallery-info p { font-size: .76rem; }
+            .gallery-tag { font-size: .66rem; }
+            .tabs { gap: 7px; margin-bottom: 22px; }
+            .tab-btn { padding: 8px 11px; font-size: .78rem; }
+            .ba-card { padding: 13px; min-width: 0; }
+            .ba-images { gap: 7px; }
+            .ba-img-wrap img { height: 130px; }
+            .ba-label { right: 5px; bottom: 5px; padding: 3px 6px; font-size: .65rem; }
+            .service-footer { flex-wrap: wrap; }
+            .time-tag { font-size: .76rem; }
+            .order-box { padding: 20px 14px; }
+            .form-row { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+            .whatsapp-btn { font-size: .92rem; padding: 13px 10px; }
+            .faq-question { padding: 14px; gap: 10px; font-size: .9rem; }
+            .faq-answer { padding: 0 14px 14px; }
+            .cta-banner { padding: 28px 16px; }
+            .cta-banner h2 { font-size: 1.4rem; }
+            footer { padding: 28px 16px; text-align: center; }
+            .footer-links { flex-wrap: wrap; justify-content: center; }
+            .floating-socials { bottom: 14px; left: 12px; gap: 8px; }
+            .float-btn { width: 46px; height: 46px; }
+            .lightbox { padding: 12px; }
+            .lightbox img { max-width: 96%; max-height: 68vh; }
+            .lightbox-close { top: 8px; right: 16px; }
+        }
+        @media (max-width: 380px) {
+            .brand-text { font-size: .88rem; }
+            .nav-actions .nav-btn { display: none; }
+            .gallery-grid { grid-template-columns: minmax(0, 1fr); }
+            .gallery-item img { height: 190px; }
+            .stats-bar { grid-template-columns: minmax(0, 1fr); }
+            .ba-images { grid-template-columns: minmax(0, 1fr); }
+            .ba-img-wrap img { height: 170px; }
+        }
+
     </style>
 </head>
 <body>
@@ -252,27 +343,28 @@
             <a href="#materials">الخامات</a>
             <a href="#gallery">معرض الحالات</a>
             <a href="#before-after">قبل وبعد</a>
-            <a href="#services">الخدمات (24 ساعة)</a>
+            <a href="#services">الخدمات (48 ساعة)</a>
             <a href="#stl-upload">إرسال STL</a>
             <a href="#order">اطلب مندوب</a>
         </nav>
         <div class="nav-actions">
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="insta-top-btn">📸 إنستجرام</a>
+            <a href="https://www.instagram.com/digital_smile_dental_lab/" target="_blank" rel="noopener noreferrer" class="insta-top-btn">📸 إنستجرام</a>
             <a href="#order" class="nav-btn">اطلب مندوب</a>
         </div>
     </header>
 
     <div class="hero">
-        <div class="hero-tag">Digital Smile Dental Lab — تسليم قياسي خلال 24 ساعة</div>
+        <div class="hero-tag">Digital Smile Dental Lab — تسليم قياسي خلال 48 ساعة</div>
+        <div class="hero-tag" style="background: rgba(37, 211, 102, 0.12); color: var(--green); border-color: rgba(37, 211, 102, 0.45);">🚨 للحالات المستعجلة: تنفيذ خلال 24 ساعة</div>
         <h1>ننفذ <span>جميع تركيبات الأسنان</span><br>بأعلى دقة رقمية عبر Exocad</h1>
-        <p>شريكك الموثوق لكل ما تحتاجه عيادتك في مكان واحد: <strong>التركيبات الثابتة، التجميلية، الزراعة، المتحركة، التقويم، والتصميم الرقمي الكامل</strong>. مدعومون بأحدث ماكينات الـ CAD/CAM وتسليم فوري خلال 24 ساعة.</p>
+        <p>شريكك الموثوق لكل ما تحتاجه عيادتك في مكان واحد: <strong>التركيبات الثابتة، التجميلية، الزراعة، المتحركة، التقويم، والتصميم الرقمي الكامل</strong>. مدعومون بأحدث ماكينات الـ CAD/CAM وتسليم فوري خلال 48 ساعة.</p>
         <div class="hero-btns">
             <a href="#gallery" class="btn-primary">شاهد معرض أعمالنا</a>
-            <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="btn-wa">💬 تواصل واتساب مباشر</a>
+            <a href="https://wa.me/201553091601" target="_blank" rel="noopener noreferrer" class="btn-wa">💬 تواصل واتساب مباشر</a>
             <a href="#order" class="btn-outline">اطلب مندوب للعيادة</a>
         </div>
         <div class="stats-bar">
-            <div class="stat-item"><h3>24 ساعة</h3><p>سرعة تنفيذ وتسليم الحالات</p></div>
+            <div class="stat-item"><h3>48 ساعة</h3><p>سرعة تنفيذ وتسليم الحالات</p></div>
             <div class="stat-item"><h3>5-Axis</h3><p>تفريز رقمي فائق الدقة</p></div>
             <div class="stat-item"><h3>24/7</h3><p>استقبال ملفات STL & IOS</p></div>
             <div class="stat-item"><h3>100%</h3><p>تنفيذ كافة أنواع التركيبات</p></div>
@@ -281,7 +373,7 @@
     <section id="all-prosthetics">
         <div class="section-title">
             <h2>تغطية شاملة لجميع أنواع التركيبات</h2>
-            <p>مهما كان تخصص حالتك، نوفر لك في معمل DSL كافة الحلول التعويضية والتجميلية تحت سقف واحد خلال 24 ساعة</p>
+            <p>مهما كان تخصص حالتك، نوفر لك في معمل DSL كافة الحلول التعويضية والتجميلية تحت سقف واحد خلال 48 ساعة</p>
         </div>
         <div class="all-prosthetics-grid">
             <div class="prosthetic-box">
@@ -366,7 +458,7 @@
                 <ul>
                     <li>الخيار الأول لعدسات الفينيرز واللومينيرز فائقة الرقة</li>
                     <li>محاكاة حقيقية لانعكاس الضوء على مينا الأسنان الطبيعية</li>
-                    <li>تنفيذ بتقنية الكبس (Press) أو التفريز (CAD) خلال 24 ساعة</li>
+                    <li>تنفيذ بتقنية الكبس (Press) أو التفريز (CAD) خلال 48 ساعة</li>
                 </ul>
             </div>
             <div class="prosthetic-box">
@@ -426,14 +518,14 @@
             </div>
         </div>
         <div style="text-align: center; margin-top: 35px;">
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="insta-top-btn" style="padding: 13px 28px; font-size: 1rem;">📸 شاهد المزيد من الحالات اليومية على إنستجرام</a>
+            <a href="https://www.instagram.com/digital_smile_dental_lab/" target="_blank" rel="noopener noreferrer" class="insta-top-btn" style="padding: 13px 28px; font-size: 1rem;">📸 شاهد المزيد من الحالات اليومية على إنستجرام</a>
         </div>
     </section>
 
     <section id="before-after" style="background: rgba(255,255,255,0.015); border-radius: 20px;">
         <div class="section-title">
             <h2>معرض الحالات: من التصميم الرقمي إلى الفينيش النهائي</h2>
-            <p>شاهد التحول الدقيق للحالات من ملف الـ STL أو المقاس الأولي حتى التركيبة النهائية خلال 24 ساعة</p>
+            <p>شاهد التحول الدقيق للحالات من ملف الـ STL أو المقاس الأولي حتى التركيبة النهائية خلال 48 ساعة</p>
         </div>
         <div class="before-after-grid">
             <div class="ba-card">
@@ -448,7 +540,7 @@
                     </div>
                 </div>
                 <h4 style="color: var(--gold); margin-bottom: 5px;">ابتسامة هوليوود (16 وحدة إيماكس)</h4>
-                <p style="color: var(--text-muted); font-size: 0.88rem;">تم التصميم والتصنيع والتسليم للعيادة خلال 24 ساعة بدقة تطابق 100%.</p>
+                <p style="color: var(--text-muted); font-size: 0.88rem;">تم التصميم والتصنيع والتسليم للعيادة خلال 48 ساعة بدقة تطابق 100%.</p>
             </div>
             <div class="ba-card">
                 <div class="ba-images">
@@ -526,7 +618,7 @@
 
     <section id="services">
         <div class="section-title">
-            <h2>كتالوج الخدمات السريع (تنفيذ خلال 24 ساعة)</h2>
+            <h2>كتالوج الخدمات السريع (تنفيذ خلال 48 ساعة)</h2>
             <p>اختر الخدمة واضغط للاستفسار الفوري عبر واتساب والحصول على قائمة الأسعار الخاصة بالأطباء</p>
         </div>
         <div class="services-grid">
@@ -535,8 +627,8 @@
                 <h3>Zirconia Multilayer & HT</h3>
                 <p>تيجان وجسور زيركونيا ألمانية متعددة الطبقات، تجمع بين الصلابة الفائقة للأسنان الخلفية والشفافية الطبيعية للأمامية.</p>
                 <div class="service-footer">
-                    <span class="time-tag">⏱️ تنفيذ: خلال 24 ساعة</span>
-                    <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="mini-wa">استفسر واتساب</a>
+                    <span class="time-tag">⏱️ تنفيذ: خلال 48 ساعة</span>
+                    <a href="https://wa.me/201553091601" target="_blank" rel="noopener noreferrer" class="mini-wa">استفسر واتساب</a>
                 </div>
             </div>
             <div class="service-card">
@@ -544,8 +636,8 @@
                 <h3>IPS e.max Press & CAD</h3>
                 <p>فينيرز، لومينيرز، تيجان، وحشوات (Inlay/Onlay) من الإيماكس الأصلي بتلوين يدوي احترافي (Cut-back & Staining).</p>
                 <div class="service-footer">
-                    <span class="time-tag">⏱️ تنفيذ: خلال 24 ساعة</span>
-                    <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="mini-wa">استفسر واتساب</a>
+                    <span class="time-tag">⏱️ تنفيذ: خلال 48 ساعة</span>
+                    <a href="https://wa.me/201553091601" target="_blank" rel="noopener noreferrer" class="mini-wa">استفسر واتساب</a>
                 </div>
             </div>
             <div class="service-card">
@@ -553,8 +645,8 @@
                 <h3>Custom Abutments & Screw-Retained</h3>
                 <p>تركيبات زراعة زيركون أو إيماكس على Ti-Base أو Custom Abutment مع دقة تامة في إغلاق الفتحات.</p>
                 <div class="service-footer">
-                    <span class="time-tag">⏱️ تنفيذ: خلال 24 ساعة</span>
-                    <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="mini-wa">استفسر واتساب</a>
+                    <span class="time-tag">⏱️ تنفيذ: خلال 48 ساعة</span>
+                    <a href="https://wa.me/201553091601" target="_blank" rel="noopener noreferrer" class="mini-wa">استفسر واتساب</a>
                 </div>
             </div>
             <div class="service-card">
@@ -562,8 +654,8 @@
                 <h3>Flexible, Acrylic & Vitallium</h3>
                 <p>كافة أنواع الأطقم الكاملة والجزئية، الفليكسبل المرن، والفيتاليوم المعدني بأعلى درجات الراحة والثبات.</p>
                 <div class="service-footer">
-                    <span class="time-tag">⏱️ تنفيذ: خلال 24 ساعة</span>
-                    <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="mini-wa">استفسر واتساب</a>
+                    <span class="time-tag">⏱️ تنفيذ: خلال 48 ساعة</span>
+                    <a href="https://wa.me/201553091601" target="_blank" rel="noopener noreferrer" class="mini-wa">استفسر واتساب</a>
                 </div>
             </div>
             <div class="service-card">
@@ -571,8 +663,8 @@
                 <h3>تصميم STL & مؤقتات PMMA</h3>
                 <p>خدمة التصميم الرقمي فقط (Design Only) وإرسال الملفات في نفس اليوم، بالإضافة لتركيبات PMMA المؤقتة.</p>
                 <div class="service-footer">
-                    <span class="time-tag">⏱️ تنفيذ: خلال 24 ساعة</span>
-                    <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="mini-wa">استفسر واتساب</a>
+                    <span class="time-tag">⏱️ تنفيذ: خلال 48 ساعة</span>
+                    <a href="https://wa.me/201553091601" target="_blank" rel="noopener noreferrer" class="mini-wa">استفسر واتساب</a>
                 </div>
             </div>
             <div class="service-card">
@@ -580,8 +672,8 @@
                 <h3>Night Guards & Retainers</h3>
                 <p>واقي ليلي صلب ومرن، ريتيرنر شفاف، وأجهزة تقويم متحركة مصممة بدقة لحماية الأسنان والتركيبات.</p>
                 <div class="service-footer">
-                    <span class="time-tag">⏱️ تنفيذ: خلال 24 ساعة</span>
-                    <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="mini-wa">استفسر واتساب</a>
+                    <span class="time-tag">⏱️ تنفيذ: خلال 48 ساعة</span>
+                    <a href="https://wa.me/201553091601" target="_blank" rel="noopener noreferrer" class="mini-wa">استفسر واتساب</a>
                 </div>
             </div>
         </div>
@@ -589,16 +681,16 @@
     <section id="stl-upload">
         <div class="cta-banner" style="background: linear-gradient(135deg, rgba(37, 211, 102, 0.14) 0%, rgba(20, 20, 20, 0.98) 100%); border-color: var(--green);">
             <h2 style="color: var(--green);">إرسال ملفات السكانر (STL / PLY) أونلاين فوراً</h2>
-            <p>هل تستخدم سكانر داخل الفم (Intraoral Scanner)؟ لا تنتظر المندوب! أرسل ملفات الحالة مباشرة عبر واتساب وسيتم البدء في التصميم والتصنيع فوراً لتصلك التركيبة خلال 24 ساعة.</p>
-            <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="btn-wa">📤 أرسل ملفات STL الآن عبر واتساب</a>
+            <p>هل تستخدم سكانر داخل الفم (Intraoral Scanner)؟ لا تنتظر المندوب! أرسل ملفات الحالة مباشرة عبر واتساب وسيتم البدء في التصميم والتصنيع فوراً لتصلك التركيبة خلال 48 ساعة.</p>
+            <a href="https://wa.me/201553091601" target="_blank" rel="noopener noreferrer" class="btn-wa">📤 أرسل ملفات STL الآن عبر واتساب</a>
         </div>
     </section>
 
     <section id="partnerships">
         <div class="cta-banner">
             <h2>باقات تعاقد خاصة للعيادات والمراكز الطبية</h2>
-            <p>نؤمن بأن نجاح العيادة يبدأ من قوة المعمل؛ لذلك نقدم للأطباء والمراكز المتعاقدة أولوية قصوى في التسليم خلال 24 ساعة، خط تواصل مباشر مع كبير الفنيين، مناديب يومية مجانية، وأنظمة محاسبة شهرية مرنة تناسب حجم عملك.</p>
-            <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="btn-wa">📲 اطلب قائمة الأسعار وعروض التعاقد عبر واتساب</a>
+            <p>نؤمن بأن نجاح العيادة يبدأ من قوة المعمل؛ لذلك نقدم للأطباء والمراكز المتعاقدة أولوية قصوى في التسليم خلال 48 ساعة، خط تواصل مباشر مع كبير الفنيين، مناديب يومية مجانية، وأنظمة محاسبة شهرية مرنة تناسب حجم عملك.</p>
+            <a href="https://wa.me/201553091601" target="_blank" rel="noopener noreferrer" class="btn-wa">📲 اطلب قائمة الأسعار وعروض التعاقد عبر واتساب</a>
         </div>
     </section>
 
@@ -616,7 +708,7 @@
             </div>
             <div class="review-card">
                 <div class="review-stars">★★★★★</div>
-                <p class="review-text">"التزامهم بالمواعيد وتسليم الحالات خلال 24 ساعة وسرعة المندوبين مريحاني جداً، وتواصلهم المباشر معايا لمناقشة تصميم Exocad بيضمن نتيجة مثالية."</p>
+                <p class="review-text">"التزامهم بالمواعيد وتسليم الحالات خلال 48 ساعة وسرعة المندوبين مريحاني جداً، وتواصلهم المباشر معايا لمناقشة تصميم Exocad بيضمن نتيجة مثالية."</p>
                 <div class="review-author">د. سارة عبد الرحمن</div>
                 <div class="review-role">مدير مركز دنتال كير لطب الأسنان</div>
             </div>
@@ -630,16 +722,16 @@
     </section>
 
     <section id="workflow" style="background: rgba(255,255,255,0.02); border-radius: 20px;">
-        <div class="section-title"><h2>رحلة الحالة في معملنا (تسليم خلال 24 ساعة)</h2><p>من عيادتك إلى معملنا ثم إليك مرة أخرى بمنتهى السرعة والدقة</p></div>
+        <div class="section-title"><h2>رحلة الحالة في معملنا (تسليم خلال 48 ساعة)</h2><p>من عيادتك إلى معملنا ثم إليك مرة أخرى بمنتهى السرعة والدقة</p></div>
         <div class="workflow-grid">
             <div class="step-card"><div class="step-num">1</div><h3>اطلب مندوب أو أرسل STL</h3><p>احجز مندوب لاستلام المقاس من عيادتك فوراً، أو ابعت لنا ملفات الـ IOS/STL عبر الواتساب.</p></div>
             <div class="step-card"><div class="step-num">2</div><h3>التصميم الرقمي (Exocad)</h3><p>يتم تصميم الحالة بدقة فائقة ويمكننا إرسال صورة الـ Preview لك للموافقة قبل التصنيع.</p></div>
             <div class="step-card"><div class="step-num">3</div><h3>التصنيع والتشطيب (Finish)</h3><p>مرحلة الـ Milling والتلوين (Staining & Glazing) بأعلى معايير الجودة والجمالية.</p></div>
-            <div class="step-card"><div class="step-num">4</div><h3>التسليم خلال 24 ساعة</h3><p>يصلك مندوبنا بالتركيبة جاهزة ومعقمة ومغلفة بأمان حتى باب عيادتك في الموعد المحدد.</p></div>
+            <div class="step-card"><div class="step-num">4</div><h3>التسليم خلال 48 ساعة</h3><p>يصلك مندوبنا بالتركيبة جاهزة ومعقمة ومغلفة بأمان حتى باب عيادتك في الموعد المحدد.</p></div>
         </div>
     </section>
     <section id="order">
-        <div class="section-title"><h2>اطلب مندوب أو أرسل حالة جديدة</h2><p>سجل بيانات الحالة وسيتم تحويلك مباشرة لواتساب لتأكيد ميعاد استلام المندوب والتسليم خلال 24 ساعة</p></div>
+        <div class="section-title"><h2>اطلب مندوب أو أرسل حالة جديدة</h2><p>سجل بيانات الحالة وسيتم تحويلك مباشرة لواتساب لتأكيد ميعاد استلام المندوب والتسليم خلال 48 ساعة</p></div>
         <div class="order-box">
             <div class="form-row">
                 <div class="form-group"><label>اسم الدكتور / العيادة</label><input type="text" id="docName" placeholder="مثال: د. أحمد محمد - عيادة ..."></div>
@@ -660,7 +752,7 @@
     <section id="faq">
         <div class="section-title"><h2>الأسئلة الشائعة</h2><p>إجابات سريعة لأكثر الأسئلة التي تصلنا من الأطباء</p></div>
         <div class="faq-container">
-            <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">ما هي مدة تنفيذ وتسليم الحالات في معمل DSL؟ <span>+</span></div><div class="faq-answer">نلتزم بتسليم كافة أنواع التركيبات (الثابتة، التجميلية، الزراعة، والمتحركة) خلال 24 ساعة فقط من استلام المقاس أو ملف الـ STL.</div></div>
+            <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">ما هي مدة تنفيذ وتسليم الحالات في معمل DSL؟ <span>+</span></div><div class="faq-answer">نلتزم بتسليم كافة أنواع التركيبات (الثابتة، التجميلية، الزراعة، والمتحركة) خلال 48 ساعة فقط من استلام المقاس أو ملف الـ STL.</div></div>
             <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">ما هي صيغ الملفات الرقمية التي تستقبلونها؟ <span>+</span></div><div class="faq-answer">نستقبل كافة صيغ السكانر داخل الفم (IOS) وأهمها STL و PLY و OBJ، ويمكنك إرسالها مباشرة عبر واتساب أو الإيميل.</div></div>
             <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">كيف يتم الاتفاق على الأسعار ونظام الحساب؟ <span>+</span></div><div class="faq-answer">نوفر أنظمة تعامل مرنة تناسب كل عيادة (حساب بالقطعة أو تعاقدات شهرية للعيادات والمراكز)، تواصل معنا عبر واتساب لإرسال القائمة الكاملة.</div></div>
             <div class="faq-item"><div class="faq-question" onclick="toggleFaq(this)">هل ينفذ المعمل التركيبات المتحركة والتقليدية بجانب الديجيتال؟ <span>+</span></div><div class="faq-answer">نعم بالتأكيد، معمل DSL مجهز بأقسام متخصصة لكافة أنواع التركيبات الثابتة، المتحركة (فليكسبل، أكريل، فيتاليوم)، الزراعة، والتقويم.</div></div>
@@ -673,10 +765,10 @@
     </div>
 
     <div class="floating-socials">
-        <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="float-btn float-ig" title="تابعنا على إنستجرام">
+        <a href="https://www.instagram.com/digital_smile_dental_lab/" target="_blank" rel="noopener noreferrer" class="float-btn float-ig" title="تابعنا على إنستجرام">
             <svg viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
         </a>
-        <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="float-btn float-wa" title="تواصل واتساب">
+        <a href="https://wa.me/201553091601" target="_blank" rel="noopener noreferrer" class="float-btn float-wa" title="تواصل واتساب">
             <svg viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
         </a>
     </div>
@@ -685,8 +777,8 @@
         <div class="brand-text" style="font-size: 1.5rem; margin-bottom: 8px;">DSL | Digital Smile Dental Lab</div>
         <p>© 2027 جميع الحقوق محفوظة — معمل ديجيتال سمايل لتركيبات الأسنان</p>
         <div class="footer-links">
-            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-social" style="background: var(--insta); color: #fff;">📸 انستجرام</a>
-            <a href="https://wa.me" target="_blank" rel="noopener noreferrer" class="footer-social" style="background: var(--green); color: #000;">💬 واتساب مباشر</a>
+            <a href="https://www.instagram.com/digital_smile_dental_lab/" target="_blank" rel="noopener noreferrer" class="footer-social" style="background: var(--insta); color: #fff;">📸 انستجرام</a>
+            <a href="https://wa.me/201553091601" target="_blank" rel="noopener noreferrer" class="footer-social" style="background: var(--green); color: #000;">💬 واتساب مباشر</a>
         </div>
         <div class="dev-credits">
             Powered by <span>Eng Mazen</span> &nbsp;|&nbsp; المدير: <span>Mahmoud Ahmed</span>
@@ -731,7 +823,7 @@
                 return;
             }
 
-            const text = `أهلاً معمل DSL، أود طلب حالة جديدة (تسليم خلال 24 ساعة):\n` +
+            const text = `أهلاً معمل DSL، أود طلب حالة جديدة (تسليم خلال 48 ساعة):\n` +
                          `• الطبيب/العيادة: ${docName}\n` +
                          `• طريقة الاستلام: ${deliveryMethod}\n` +
                          `• نوع الخدمة: ${serviceSelect}\n` +
@@ -739,7 +831,7 @@
                          `• درجة اللون (Shade): ${shade || 'غير محدد'}\n` +
                          `• ملاحظات: ${notes || 'لا يوجد'}`;
 
-            window.open(`https://wa.me{encodeURIComponent(text)}`, '_blank');
+            window.open(`https://wa.me/201553091601?text=${encodeURIComponent(text)}`, '_blank');
         }
     </script>
 </body>
